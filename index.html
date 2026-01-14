@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WBYCHV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0f 50%, #0a0a0a 100%);
+        }
+
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.25;
+            animation: float-orb 20s ease-in-out infinite;
+        }
+
+        .orb1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #ff6b9d 0%, transparent 70%);
+            top: 10%;
+            right: 20%;
+            animation-delay: 0s;
+        }
+
+        .orb2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #ee5a6f 0%, transparent 70%);
+            bottom: 20%;
+            right: 40%;
+            animation-delay: 5s;
+        }
+
+        .orb3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #4a90e2 0%, transparent 70%);
+            top: 50%;
+            right: 10%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float-orb {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(50px, -60px) scale(1.15);
+            }
+            66% {
+                transform: translate(-30px, 40px) scale(0.85);
+            }
+        }
+
+        .sakura-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .sakura {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            animation: fall linear infinite, spin linear infinite;
+        }
+
+        .sakura::before,
+        .sakura::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50% 0 50% 0;
+            background: radial-gradient(circle at center, #ffb3d9, #ff6b9d);
+        }
+
+        .sakura::before {
+            transform: rotate(45deg);
+            box-shadow: 0 0 10px rgba(255, 107, 157, 0.6);
+        }
+
+        .sakura::after {
+            transform: rotate(-45deg) translateX(4px);
+            box-shadow: 0 0 10px rgba(255, 107, 157, 0.6);
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                top: 110%;
+                opacity: 0;
+            }
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotateZ(0deg) rotateY(0deg);
+            }
+            100% {
+                transform: rotateZ(360deg) rotateY(360deg);
+            }
+        }
+
+        .lang-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .lang-btn {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            color: #fff;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 107, 157, 0.2);
+            border-color: rgba(255, 107, 157, 0.6);
+        }
+
+        .lang-btn.active {
+            background: rgba(255, 107, 157, 0.3);
+            border-color: #ff6b9d;
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .content-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 60px 80px 80px;
+        }
+
+        .name {
+            font-size: 84px;
+            font-weight: bold;
+            letter-spacing: 18px;
+            margin-bottom: 20px;
+            opacity: 0;
+            background: linear-gradient(135deg, #fff 0%, #ff6b9d 50%, #fff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease forwards, shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .profession {
+            font-size: 20px;
+            letter-spacing: 10px;
+            color: #ff6b9d;
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+        }
+
+        .bio {
+            font-size: 15px;
+            line-height: 1.9;
+            letter-spacing: 1.5px;
+            margin-bottom: 60px;
+            max-width: 550px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+            color: rgba(255, 255, 255, 0.85);
+            border-left: 3px solid #ff6b9d;
+            padding-left: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.9s forwards;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 13px;
+            letter-spacing: 3px;
+            padding: 14px 28px;
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 157, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .social-link:hover::before {
+            left: 100%;
+        }
+
+        .social-link:hover {
+            border-color: #ff6b9d;
+            background: rgba(255, 107, 157, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .social-icon {
+            font-size: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-right {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-left {
+                padding: 60px 40px;
+            }
+            
+            .content-right {
+                height: 40vh;
+            }
+            
+            .name {
+                font-size: 56px;
+                letter-spacing: 10px;
+            }
+            
+            .profession {
+                font-size: 16px;
+                letter-spacing: 6px;
+            }
+            
+            .bio {
+                font-size: 13px;
+            }
+            
+            .social-links {
+                flex-direction: column;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="gradient-orb orb1"></div>
+        <div class="gradient-orb orb2"></div>
+        <div class="gradient-orb orb3"></div>
+        <div class="sakura-container" id="sakuraContainer"></div>
+    </div>
+
+    <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setLanguage('id')">ID</button>
+    </div>
+
+    <div class="container">
+        <div class="content-left">
+            <div class="name">WBYCHV</div>
+            
+            <div class="profession-wrapper">
+                <div class="profession lang-en">ENJOYOOR</div>
+                <div class="profession lang-id hidden">ENJOYOOR</div>
+            </div>
+            
+            <div class="bio-wrapper">
+                <div class="bio lang-en">
+                    THE GRIND IS LONELY. NO CROWDS. NO APPLAUSE. JUST YOU. THE WORK. AND THE VISION.
+                </div>
+                <div class="bio lang-id hidden">
+                    PERJUANGAN INI SEPI. TANPA KERUMUNAN. TANPA TEPUK TANGAN. HANYA KAMU. PEKERJAAN. DAN VISI.
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://x.com/wbychv" target="_blank" class="social-link">
+                    <span class="social-icon">𝕏</span>
+                    <span class="social-text">TWITTER</span>
+                </a>
+                <a href="https://t.me/wbychv" target="_blank" class="social-link">
+                    <span class="social-icon">✈</span>
+                    <span class="social-text">TELEGRAM</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="content-right">
+        </div>
+    </div>
+
+    <script>
+        function createFallingSakura() {
+            const container = document.getElementById('sakuraContainer');
+            const sakuraCount = 50;
+            
+            for (let i = 0; i < sakuraCount; i++) {
+                const sakura = document.createElement('div');
+                sakura.className = 'sakura';
+                sakura.style.left = Math.random() * 100 + '%';
+                sakura.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                sakura.style.animationDelay = Math.random() * 5 + 's';
+                
+                const spinDuration = (Math.random() * 5 + 3) + 's';
+                sakura.style.animation = `fall ${sakura.style.animationDuration} linear infinite, spin ${spinDuration} linear infinite`;
+                
+                container.appendChild(sakura);
+            }
+        }
+
+        createFallingSakura();
+
+        function setLanguage(lang) {
+            const enElements = document.querySelectorAll('.lang-en');
+            const idElements = document.querySelectorAll('.lang-id');
+            const buttons = document.querySelectorAll('.lang-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if (lang === 'en') {
+                enElements.forEach(el => el.classList.remove('hidden'));
+                idElements.forEach(el => el.classList.add('hidden'));
+                buttons[0].classList.add('active');
+            } else {
+                enElements.forEach(el => el.classList.add('hidden'));
+                idElements.forEach(el => el.classList.remove('hidden'));
+                buttons[1].classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
